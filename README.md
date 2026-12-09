@@ -35,7 +35,7 @@ Alerts → analyst actions → incidents → audit trail and reports
     ↓
 Flask REST API + browser SOC dashboard + authenticated Socket.IO updates
 ```
-![Sytem Architecture Diagram](./img/Banner1.png)
+![Sytem Architecture Diagram](./img_git/Banner_1.png)
 See [docs/architecture.md](docs/architecture.md) and [docs/soc-workflow.md](docs/soc-workflow.md) for component boundaries and lifecycle details.
 
 ## Requirements
