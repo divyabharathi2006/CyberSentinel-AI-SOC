@@ -35,7 +35,7 @@ Alerts → analyst actions → incidents → audit trail and reports
     ↓
 Flask REST API + browser SOC dashboard + authenticated Socket.IO updates
 ```
-
+![Sytem Architecture Diagram](./img/Banner1.png)
 See [docs/architecture.md](docs/architecture.md) and [docs/soc-workflow.md](docs/soc-workflow.md) for component boundaries and lifecycle details.
 
 ## Requirements
@@ -214,8 +214,6 @@ Test suite covers authentication and RBAC, normalization and ingestion, detectio
 - The current audit chain detects changes to ordered audit rows but is not externally anchored, immutable storage; a privileged database administrator can rewrite the entire chain.
 - PostgreSQL and Elasticsearch downtime is reflected in health/status; relational DB is required for core API storage. In Kafka-enabled mode, broker and consumer-worker availability are also required for ready event ingestion. ML and threat intelligence remain optional.
 
-## System Architecture Diagram
-![Sytem Architecture Diagram](diagram.png)
 ## Troubleshooting
 
 - **`SECRET_KEY and JWT_SECRET_KEY must be configured in production`**: set different random values in `.env` and restart.
