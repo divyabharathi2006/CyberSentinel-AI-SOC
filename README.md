@@ -1,5 +1,7 @@
 # CyberSentinel AI SOC
-![](Cybersentinal X AI SOC Banner.png)
+## SOC AI
+![SOC AI](Cybersentinal X AI SOC Banner.png)
+
 CyberSentinel is a defensive Security Operations Center application for authorized event collection, triage, and incident tracking. It combines deterministic detections with an optional Isolation Forest anomaly signal. Neither a rule match nor an anomaly score proves malicious activity; analysts should validate each lead against trusted telemetry.
 
 > **Use only in systems and environments you are authorized to monitor.** This project is not an exploitation, malware, credential collection, scanning, or response-automation tool.
