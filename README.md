@@ -1,224 +1,945 @@
-# CyberSentinel AI SOC
-![CyberSentinel X](./img_git/Banner.png)
 
-CyberSentinel is a defensive Security Operations Center application for authorized event collection, triage, and incident tracking. It combines deterministic detections with an optional Isolation Forest anomaly signal. Neither a rule match nor an anomaly score proves malicious activity; analysts should validate each lead against trusted telemetry.
+<div align="center">
 
-> **Use only in systems and environments you are authorized to monitor.** This project is not an exploitation, malware, credential collection, scanning, or response-automation tool.
+<img src="./img_git/Banner.png" width="100%" alt="CyberSentinel AI SOC Banner"/>
 
-## Features
+<br/>
 
-- Flask REST API and responsive dark SOC interface
-- SQLite for local development or PostgreSQL for shared deployments
-- Password hashing, expiring JWTs, role authorization, login throttling, and append-only hash-chained audit records
-- Validated JSON, JSON Lines, CSV, text/syslog file, and optional UDP syslog ingestion
-- Normalization, brute-force / post-failure-success correlation, port fan-out, configured process indicator, and optional ML detections
-- Static phishing-link indicators and cached malicious-file-hash detections; URLs are never fetched or opened
-- Transparent 0–100 risk breakdown, alert and incident lifecycle, investigation evidence, and ATT&CK mappings where context supports them
-- Optional direct Elasticsearch indexing, Logstash pipeline, Kibana analyst-search guidance, and authenticated Socket.IO alerts
-- Kafka-backed real-time event buffering and processing in Docker Compose, with worker lag/health monitoring, a dead-letter topic, REST and UDP syslog intake, and direct Kafka producer support
-- Optional VirusTotal indicator enrichment (IP, domain, file hash); unavailable enrichment does not interrupt core operations
-- Dashboard, network monitoring, ML analytics, incident attack timelines, CSV/JSON/PDF exports, health checks, synthetic lab events, Docker Compose and pytest suite
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=25&duration=2500&pause=900&color=00F7FF&center=true&vCenter=true&width=850&lines=CYBERSENTINEL+AI+SOC;SECURITY+OPERATIONS+CENTER;THREAT+DETECTION+%7C+EVENT+ANALYTICS;DEFENSIVE+SECURITY+ENGINEERING" alt="Animated CyberSentinel typing header"/>
 
-## Architecture
+### `NEXT-GENERATION DEFENSIVE SECURITY OPERATIONS`
+
+<p>
+<img src="https://img.shields.io/badge/Python-3.12%2B-3776AB?style=for-the-badge&logo=python&logoColor=white"/>
+<img src="https://img.shields.io/badge/Flask-REST%20API-black?style=for-the-badge&logo=flask"/>
+<img src="https://img.shields.io/badge/Kafka-Event%20Streaming-231F20?style=for-the-badge&logo=apachekafka"/>
+<img src="https://img.shields.io/badge/Docker-Containerized-2496ED?style=for-the-badge&logo=docker&logoColor=white"/>
+</p>
+
+<p>
+<img src="https://img.shields.io/badge/PostgreSQL-Database-4169E1?style=flat-square&logo=postgresql&logoColor=white"/>
+<img src="https://img.shields.io/badge/Elasticsearch-Search-005571?style=flat-square&logo=elasticsearch"/>
+<img src="https://img.shields.io/badge/Machine%20Learning-Isolation%20Forest-8A2BE2?style=flat-square"/>
+<img src="https://img.shields.io/badge/Security-Defensive%20SOC-00A86B?style=flat-square"/>
+<img src="https://img.shields.io/badge/Testing-pytest-0A9EDC?style=flat-square&logo=pytest"/>
+</p>
+
+**A defensive Security Operations Center platform for authorized security-event collection, detection, investigation, and incident tracking.**
+
+[Overview](#-overview) •
+[Features](#-core-capabilities) •
+[Architecture](#-system-architecture) •
+[Installation](#-installation) •
+[API](#-api-reference) •
+[Security](#-security-engineering)
+
+<br/>
+
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:020617,50:0F172A,100:003B49&height=3&section=header" width="100%"/>
+
+</div>
+
+# `01` // PROJECT OVERVIEW
+
+## What is CyberSentinel AI SOC?
+
+**CyberSentinel AI SOC** is a defensive Security Operations Center application designed to support authorized security-event collection, normalization, detection, triage, investigation, and incident tracking.
+
+The platform combines deterministic detection rules with an optional Machine Learning anomaly signal powered by Isolation Forest.
+
+It provides a centralized SOC interface for reviewing events, investigating alerts, tracking incidents, analyzing network-related activity, and maintaining security audit records.
+
+### Core Objectives
+
+- Centralized security-event ingestion.
+- Structured event normalization.
+- Rule-based threat detection.
+- Optional ML anomaly detection.
+- Security alert investigation.
+- Incident lifecycle management.
+- Threat intelligence enrichment.
+- Real-time event processing.
+- Analyst-focused monitoring and reporting.
+
+> **IMPORTANT:** Use only in systems and environments you are authorized to monitor. CyberSentinel is a defensive monitoring and analyst-support application, not an exploitation, malware, credential collection, scanning, or automated response tool.
+
+---
+
+# `02` // CORE CAPABILITIES
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### ◈ SECURITY OPERATIONS
+
+- SOC dashboard.
+- Security event monitoring.
+- Event normalization.
+- Alert investigation.
+- Incident lifecycle tracking.
+- Analyst notes and evidence.
+- Attack timelines.
+- Security reports.
+
+</td>
+<td width="50%" valign="top">
+
+### ◈ THREAT DETECTION
+
+- Brute-force detection.
+- Post-failure-success correlation.
+- Network port fan-out detection.
+- Configured process indicators.
+- Static phishing-link indicators.
+- Cached malicious file-hash detections.
+- Optional Isolation Forest anomaly detection.
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### ◈ EVENT PROCESSING
+
+- REST API ingestion.
+- JSON and JSONL support.
+- CSV and text-file ingestion.
+- Syslog file ingestion.
+- Optional UDP syslog.
+- Kafka-backed event processing.
+- Worker health and lag monitoring.
+- Dead-letter topic.
+
+</td>
+<td width="50%" valign="top">
+
+### ◈ SECURITY INTELLIGENCE
+
+- Optional VirusTotal enrichment.
+- IP, domain and file-hash indicators.
+- Elasticsearch indexing.
+- Logstash integration.
+- Kibana analyst-search guidance.
+- MITRE ATT&CK mappings.
+- Transparent risk scoring.
+- Authenticated Socket.IO alerts.
+
+</td>
+</tr>
+</table>
+
+---
+
+# `03` // TECHNOLOGY STACK
+
+| Category | Technologies |
+|---|---|
+| Programming Language | Python 3.12+ |
+| Backend | Flask REST API |
+| Frontend | Responsive Dark SOC Interface |
+| Local Database | SQLite |
+| Shared Database | PostgreSQL |
+| ORM | SQLAlchemy |
+| Database Migrations | Flask-Migrate |
+| Authentication | JWT |
+| Authorization | Role-Based Access Control |
+| Machine Learning | Scikit-learn |
+| Anomaly Detection | Isolation Forest |
+| Event Streaming | Apache Kafka |
+| Search & Analytics | Elasticsearch |
+| Processing Pipeline | Logstash |
+| Analyst Search | Kibana |
+| Real-Time Updates | Socket.IO |
+| Containerization | Docker Compose |
+| Threat Intelligence | Optional VirusTotal API |
+| Testing | pytest |
+| Code Quality | Ruff |
+
+---
+
+# `04` // SYSTEM ARCHITECTURE
+
+<div align="center">
+
+<img src="./img_git/Banner_1.png" width="95%" alt="CyberSentinel AI SOC System Architecture"/>
+
+**CYBERSENTINEL SYSTEM ARCHITECTURE**
+
+</div>
+
+### Event Processing Architecture
 
 ```text
-Authorized log sources
-    ├── REST API / file upload / optional UDP syslog
-    ↓
-Validated normalization → relational event store → optional Elasticsearch indexing
-    ↓                                       └── Logstash / Kibana search
-Deterministic rules + optional Isolation Forest + time-window correlation
-    ↓
-Risk score + evidence + optional threat-intelligence enrichment
-    ↓
-Alerts → analyst actions → incidents → audit trail and reports
-    ↓
-Flask REST API + browser SOC dashboard + authenticated Socket.IO updates
+          AUTHORIZED LOG SOURCES
+                    |
+                    v
+       +--------------------------+
+       | REST API / FILE UPLOAD   |
+       | OPTIONAL UDP SYSLOG      |
+       +------------+-------------+
+                    |
+                    v
+       +--------------------------+
+       | VALIDATION & NORMALIZE   |
+       +------------+-------------+
+                    |
+                    v
+       +--------------------------+
+       |       EVENT STORE        |
+       | SQLite / PostgreSQL     |
+       +------------+-------------+
+                    |
+          +---------+---------+
+          |                   |
+          v                   v
+   Elasticsearch         Kafka Pipeline
+          |                   |
+          v                   v
+   Logstash / Kibana    Worker Processing
+          |                   |
+          +---------+---------+
+                    |
+                    v
+       +--------------------------+
+       |   DETECTION ENGINE       |
+       |                          |
+       | Deterministic Rules      |
+       | Isolation Forest         |
+       | Time-Window Correlation  |
+       +------------+-------------+
+                    |
+                    v
+       +--------------------------+
+       | RISK SCORE & EVIDENCE    |
+       | OPTIONAL THREAT INTEL    |
+       +------------+-------------+
+                    |
+                    v
+       +--------------------------+
+       | ALERTS & INCIDENTS       |
+       | ANALYST INVESTIGATION    |
+       +------------+-------------+
+                    |
+                    v
+       +--------------------------+
+       | AUDIT TRAIL & REPORTS    |
+       +--------------------------+
+                    |
+                    v
+       +--------------------------+
+       | FLASK API / SOC DASHBOARD|
+       | AUTHENTICATED SOCKET.IO  |
+       +--------------------------+
 ```
-![Sytem Architecture Diagram](./img_git/Banner_1.png)
-See [docs/architecture.md](docs/architecture.md) and [docs/soc-workflow.md](docs/soc-workflow.md) for component boundaries and lifecycle details.
 
-## Requirements
+**Architecture documentation:**
 
-- Python 3.12 or later (the code targets 3.12+)
-- Windows 10/11 with PowerShell and VS Code for direct local development
-- SQLite is included with Python. PostgreSQL and ELK are optional locally and are included in the Docker Compose profile.
-- Docker Desktop with Compose v2 is required only for the complete container stack. Allow several GB of available RAM; Elasticsearch alone reserves a 512 MB JVM heap and has a 1 GB container limit.
+- [Architecture Documentation](docs/architecture.md)
+- [SOC Workflow](docs/soc-workflow.md)
+- [Real-Time Pipeline](docs/real-time-pipeline.md)
 
-## Windows setup (SQLite)
+---
 
-From the project folder in PowerShell:
+# `05` // SECURITY OPERATIONS DASHBOARD
+
+CyberSentinel provides a centralized analyst interface for reviewing security activity.
+
+### SOC Operations
+
+| Module | Functionality |
+|---|---|
+| Dashboard | Security counts, trends and top sources |
+| Events | Search and inspect normalized events |
+| Alerts | Review, assign, annotate and update alerts |
+| Incidents | Track investigations and incident states |
+| Reports | Export event, alert and incident reports |
+| Network Monitoring | Review network-related telemetry |
+| ML Analytics | Review anomaly detection results |
+| System Health | Inspect application and pipeline health |
+| Settings | Runtime and detection configuration |
+
+### SOC Investigation Workflow
+
+```text
+EVENT COLLECTION
+       |
+       v
+EVENT NORMALIZATION
+       |
+       v
+DETECTION & CORRELATION
+       |
+       v
+ALERT GENERATION
+       |
+       v
+ANALYST TRIAGE
+       |
+       v
+INCIDENT CREATION
+       |
+       v
+EVIDENCE & INVESTIGATION
+       |
+       v
+AUDIT TRAIL & REPORTING
+```
+
+A detection rule match or anomaly score is an investigation lead, not proof of malicious activity. Analysts must validate findings against trusted telemetry.
+
+---
+
+# `06` // INSTALLATION
+
+## System Requirements
+
+- Python 3.12 or later.
+- Windows 10/11 with PowerShell and VS Code for direct local development.
+- SQLite for local development.
+- PostgreSQL and ELK are optional locally.
+- Docker Desktop with Compose v2 for the complete container stack.
+- Several GB of available RAM for the complete Docker stack.
+
+Elasticsearch reserves a 512 MB JVM heap and has a 1 GB container limit in the documented Compose environment.
+
+## A. Windows Installation — SQLite
+
+### Step 1 — Clone Repository
+
+```powershell
+git clone <YOUR_REPOSITORY_URL>
+cd <YOUR_PROJECT_DIRECTORY>
+```
+
+### Step 2 — Create Virtual Environment
 
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
+```
+
+### Step 3 — Install Dependencies
+
+```powershell
 python -m pip install --upgrade pip
 pip install -r requirements-dev.txt
+```
+
+### Step 4 — Configure Environment
+
+```powershell
 Copy-Item .env.example .env
 ```
 
-Edit `.env` and replace both secret placeholders with different random values. For example, generate a value with:
+Edit `.env` and replace both secret placeholders with different random values.
+
+Generate a secure random value:
 
 ```powershell
 python -c "import secrets; print(secrets.token_urlsafe(48))"
 ```
 
-Leave `DATABASE_URL` unset (or comment it out) for SQLite; SQLite data is written to `instance\cybersentinel.db`. The application reads `.env` automatically.
+Keep the application and JWT secrets separate.
 
-Initialize the schema and create an administrator. Flask-Migrate commands can be used after initializing the migration repository once:
+### Step 5 — Initialize Database
+
+For the initial migration repository:
 
 ```powershell
 python -m flask --app run.py db init
 python -m flask --app run.py db migrate -m "Initial schema"
 python -m flask --app run.py db upgrade
+```
+
+Leave `DATABASE_URL` unset or commented out for SQLite.
+
+Default database:
+
+```text
+instance\cybersentinel.db
+```
+
+### Step 6 — Create Administrator
+
+```powershell
 $env:CYBERSENTINEL_ADMIN_USERNAME = "soc-admin"
 $env:CYBERSENTINEL_ADMIN_EMAIL = "soc-admin@example.invalid"
 $env:CYBERSENTINEL_ADMIN_PASSWORD = "Set-A-Unique-Long-Password-123"
+
 python scripts\seed_database.py
+
 Remove-Item Env:CYBERSENTINEL_ADMIN_PASSWORD
 ```
 
-Choose a unique password that satisfies the project's minimum (12 characters, upper and lowercase letters, and a digit). No default account/password is seeded. For an isolated local development database, `python scripts\seed_database.py` creates the schema if needed.
+Choose a unique password satisfying the project requirements:
 
-### Run the browser demo
+- At least 12 characters.
+- Uppercase letters.
+- Lowercase letters.
+- At least one digit.
 
-After signing in, open **Settings** and select **Generate and ingest demo**. Confirm the operation to add safe synthetic telemetry to the database. Review the generated records under **Events** and the detection results under **Alerts**. The default scenario includes normal baseline events, repeated failed logins, network port fan-out, and an endpoint indicator. It uses reserved example IP addresses and synthetic host/account names only.
+No default account or password is seeded.
 
-Settings also displays the effective, secret-redacted runtime and detection configuration. Configuration values are read-only there; update `.env` or `config.yaml` and restart the app to change them.
-
-### Generate a demo file or train ML
-
-Generate safe synthetic telemetry as a JSONL file without ingesting it, or train the optional anomaly detector:
-
-```powershell
-python scripts\train_model.py
-python scripts\generate_sample_logs.py
-```
-
-Start the app:
+### Step 7 — Start CyberSentinel
 
 ```powershell
 python run.py
 ```
 
-Open <http://127.0.0.1:5000>, sign in with the administrator account, and review **Events**, **Alerts**, **Incidents**, **Reports**, and **System Health**. To generate and immediately ingest the synthetic records, first sign in through the API and set the returned access token in the environment:
+Open:
+
+```text
+http://127.0.0.1:5000
+```
+
+---
+
+# `07` // DEMO & TEST TELEMETRY
+
+## Generate and Ingest Demo Events
+
+After signing in:
+
+1. Open **Settings**.
+2. Select **Generate and ingest demo**.
+3. Confirm the operation.
+4. Open **Events**.
+5. Review generated detection results under **Alerts**.
+
+The default scenario includes:
+
+- Normal baseline events.
+- Repeated failed logins.
+- Network port fan-out.
+- Endpoint indicator.
+
+Synthetic telemetry uses reserved example IP addresses and synthetic host/account names.
+
+## Generate Sample Logs
+
+Generate a JSONL file without ingesting it:
 
 ```powershell
-$login = Invoke-RestMethod -Method Post -Uri http://127.0.0.1:5000/api/auth/login -ContentType "application/json" -Body '{"username":"soc-admin","password":"YOUR_PASSWORD"}'
+python scripts\generate_sample_logs.py
+```
+
+## Train the Optional ML Model
+
+```powershell
+python scripts\train_model.py
+```
+
+## Generate and Immediately Ingest Sample Events
+
+Authenticate first:
+
+```powershell
+$login = Invoke-RestMethod `
+  -Method Post `
+  -Uri http://127.0.0.1:5000/api/auth/login `
+  -ContentType "application/json" `
+  -Body '{"username":"soc-admin","password":"YOUR_PASSWORD"}'
+
 $env:CYBERSENTINEL_TOKEN = $login.access_token
+
 python scripts\generate_sample_logs.py --ingest-url http://127.0.0.1:5000
+
 Remove-Item Env:CYBERSENTINEL_TOKEN
 ```
 
-The generated events use RFC-reserved example IP address ranges and synthetic account/host names; they do not represent real people or systems.
+---
 
-## Docker Compose (PostgreSQL + ELK)
+# `08` // DOCKER COMPOSE DEPLOYMENT
 
-1. Copy `.env.example` to `.env`.
-2. Replace all secret and PostgreSQL password placeholders. For Compose, keep the `DATABASE_URL` setting in `.env`; Compose overrides its host to the PostgreSQL service.
-3. From PowerShell, start all services:
+## PostgreSQL + ELK + Kafka
+
+The complete container stack includes:
+
+- Flask application.
+- PostgreSQL.
+- Elasticsearch.
+- Logstash.
+- Kibana.
+- Kafka.
+- Event-processing worker.
+
+### Step 1 — Configure Environment
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Replace all secret and PostgreSQL password placeholders.
+
+Keep `DATABASE_URL` configured in `.env`. Compose overrides its host to the PostgreSQL service.
+
+### Step 2 — Start Services
 
 ```powershell
 docker compose up --build -d
+```
+
+Check service status:
+
+```powershell
 docker compose ps
 ```
 
-Open the app at <http://localhost:5000>, Elasticsearch at <http://localhost:9200>, and Kibana at <http://localhost:5601>. PostgreSQL is published only on loopback at `localhost:5432` so the host can run the account seeding script using the `DATABASE_URL` in `.env`. The Compose stack also includes Kafka at `localhost:9094` for authorized direct producers and a worker service. UDP syslog listens on loopback port `1514`:
+### Step 3 — Access Services
+
+| Service | URL |
+|---|---|
+| CyberSentinel SOC | http://localhost:5000 |
+| Elasticsearch | http://localhost:9200 |
+| Kibana | http://localhost:5601 |
+| PostgreSQL | localhost:5432 |
+| Kafka | localhost:9094 |
+| UDP Syslog | localhost:1514 |
+
+PostgreSQL is published only on loopback.
+
+### Step 4 — Create Administrator
+
+From the project root:
 
 ```powershell
 $env:CYBERSENTINEL_ADMIN_USERNAME = "soc-admin"
 $env:CYBERSENTINEL_ADMIN_EMAIL = "soc-admin@example.invalid"
 $env:CYBERSENTINEL_ADMIN_PASSWORD = "Set-A-Unique-Long-Password-123"
+
 python scripts\seed_database.py
+
 Remove-Item Env:CYBERSENTINEL_ADMIN_PASSWORD
 ```
 
-Train a model inside the container with `docker compose exec app python scripts/train_model.py`. To follow service logs, use `docker compose logs -f app worker kafka elasticsearch logstash kibana`. Stop without deleting persistent state with `docker compose down`. `docker compose down -v` deletes database, Kafka, and Elasticsearch volumes and should only be used when intentionally discarding lab data.
+### Step 5 — Train Model Inside Container
 
-REST event and file-upload endpoints acknowledge Kafka-backed batches with HTTP `202 Accepted`; records then appear in the UI as the worker processes them. Monitor **System Health**, **Settings → Event pipeline**, or authenticated `GET /api/pipeline/status` for worker heartbeat and consumer lag. Invalid records are retained on the `cybersentinel.events.dlq` topic. See [docs/real-time-pipeline.md](docs/real-time-pipeline.md) for direct Kafka message formats, scaling notes, and the backup-first reset procedure. The reset command is not run automatically and preserves user accounts and audit records unless explicitly instructed otherwise.
+```powershell
+docker compose exec app python scripts/train_model.py
+```
 
-The Compose ELK environment is intentionally loopback-bound and disables Elasticsearch security to keep the lab lightweight. Do not expose it to untrusted networks or deploy it as production infrastructure. Production must configure TLS, authenticated ELK access, secret management, network policy, backups, and resource sizing.
+### Step 6 — Monitor Logs
 
-## Configuration
+```powershell
+docker compose logs -f app worker kafka elasticsearch logstash kibana
+```
 
-See [.env.example](.env.example). Important settings:
+### Step 7 — Stop Services
 
-| Variable | Purpose |
-| --- | --- |
-| `SECRET_KEY`, `JWT_SECRET_KEY` | Separate high-entropy application/JWT signing secrets; required in production |
-| `DATABASE_URL` | SQLAlchemy URL (`sqlite:///...` or `postgresql+psycopg://...`) |
-| `ELASTICSEARCH_URL`, `ELASTICSEARCH_USERNAME`, `ELASTICSEARCH_PASSWORD` | Optional Elasticsearch target and credentials |
+```powershell
+docker compose down
+```
+
+> **WARNING:** `docker compose down -v` deletes database, Kafka, and Elasticsearch volumes. Use it only when intentionally discarding lab data.
+
+### Kafka Pipeline Monitoring
+
+REST event and file-upload endpoints acknowledge Kafka-backed batches with HTTP `202 Accepted`.
+
+Monitor:
+
+- **System Health**
+- **Settings → Event pipeline**
+- Authenticated `GET /api/pipeline/status`
+
+Invalid records are retained in:
+
+```text
+cybersentinel.events.dlq
+```
+
+See [Real-Time Pipeline Documentation](docs/real-time-pipeline.md) for message formats, scaling notes, and backup-first reset procedures.
+
+> The Compose ELK environment is loopback-bound and disables Elasticsearch security to keep the lab lightweight. Do not expose it to untrusted networks or treat it as production infrastructure.
+
+---
+
+# `09` // CONFIGURATION
+
+Configuration reference:
+
+[.env.example](.env.example)
+
+| Environment Variable | Purpose |
+|---|---|
+| `SECRET_KEY` | Application signing secret |
+| `JWT_SECRET_KEY` | Separate JWT signing secret |
+| `DATABASE_URL` | SQLite or PostgreSQL connection |
+| `ELASTICSEARCH_URL` | Optional Elasticsearch target |
+| `ELASTICSEARCH_USERNAME` | Elasticsearch username |
+| `ELASTICSEARCH_PASSWORD` | Elasticsearch password |
 | `ELASTICSEARCH_INDEX` | Event index name |
-| `KAFKA_BOOTSTRAP_SERVERS` | Optional Kafka broker list. Compose configures its internal broker automatically; unset means synchronous local ingestion |
-| `KAFKA_EVENTS_TOPIC`, `KAFKA_DEAD_LETTER_TOPIC`, `KAFKA_CONSUMER_GROUP` | Ingestion, invalid-record, and consumer-group names |
-| `KAFKA_WORKER_HEARTBEAT_SECONDS`, `KAFKA_MAX_HEALTHY_LAG` | Worker health and queue-lag readiness thresholds |
-| `THREAT_INTEL_API_KEY` | Optional VirusTotal API key; never needed for local operation |
-| `JWT_ACCESS_TOKEN_MINUTES` | Bearer token lifetime (default 30 minutes) |
-| `MAX_CONTENT_LENGTH` | Request body limit in bytes (default 1 MiB) |
-| `ENABLE_SYSLOG`, `SYSLOG_HOST`, `SYSLOG_PORT` | Opt-in UDP syslog receiver; binds loopback by default |
-| `CORS_ORIGINS` | Explicit comma-separated browser origins; empty means same-origin only |
+| `KAFKA_BOOTSTRAP_SERVERS` | Kafka broker list |
+| `KAFKA_EVENTS_TOPIC` | Event ingestion topic |
+| `KAFKA_DEAD_LETTER_TOPIC` | Invalid-record topic |
+| `KAFKA_CONSUMER_GROUP` | Consumer group |
+| `KAFKA_WORKER_HEARTBEAT_SECONDS` | Worker heartbeat |
+| `KAFKA_MAX_HEALTHY_LAG` | Queue lag threshold |
+| `THREAT_INTEL_API_KEY` | Optional VirusTotal API key |
+| `JWT_ACCESS_TOKEN_MINUTES` | Bearer token lifetime |
+| `MAX_CONTENT_LENGTH` | Request body limit |
+| `ENABLE_SYSLOG` | Optional UDP syslog receiver |
+| `SYSLOG_HOST` | Syslog bind address |
+| `SYSLOG_PORT` | Syslog port |
+| `CORS_ORIGINS` | Explicit browser origins |
 
-Do not commit `.env`, database files, model artifacts, or credentials.
+Important defaults:
 
-## API overview
+- JWT access token: 30 minutes.
+- Maximum request body: 1 MiB.
+- UDP syslog: opt-in and loopback-bound by default.
+- Empty CORS configuration: same-origin only.
 
-All API routes use JSON error objects (`success: false`, `error.code`, and `error.message`) where applicable. Except for login and health, APIs require an `Authorization: Bearer <token>` header. Analysts and security managers have write access to operational workflows; only Admin can create users.
+**Never commit `.env`, database files, model artifacts, or credentials.**
 
-| Method | Endpoint | Purpose |
-| --- | --- | --- |
-| `POST` | `/api/auth/login` | Authenticate, receive expiring bearer token |
-| `POST` | `/api/auth/logout` | Record sign-out; client discards token |
-| `GET` | `/api/auth/me` | Current user and role |
-| `GET`, `POST` | `/api/events` | Search / ingest one or a batch of events |
-| `GET` | `/api/events/<id>` | Full normalized event |
-| `POST` | `/api/events/upload` | Upload JSON, JSONL, CSV, LOG, or TXT |
-| `GET`, `PATCH` | `/api/alerts`, `/api/alerts/<id>` | Search, inspect, assign, annotate, and update status |
-| `POST` | `/api/alerts/<id>/incidents` | Create an incident linked to an alert |
-| `GET`, `POST` | `/api/incidents` | Search / create incidents |
-| `GET`, `PATCH` | `/api/incidents/<id>` | Inspect / update incident state and notes |
-| `GET` | `/api/dashboard/summary` | SOC counts, top sources, and trend series |
-| `GET` | `/api/threat-intel/<indicator>` | Cached/provider indicator enrichment |
-| `GET` | `/api/reports?type=alerts&format=json` | Download alerts, events, or incident report as JSON, CSV, or PDF |
-| `GET` | `/api/users` | List users (Admin / Security Manager) |
-| `POST` | `/api/users` | Create user (Admin only) |
-| `GET` | `/api/audit-logs` | Read audit records (Admin / Security Manager) |
-| `GET` | `/api/health` | Application, DB, ELK, model, and listener health |
-| `GET` | `/api/pipeline/status` | Authenticated Kafka broker/worker heartbeat, lag, and processing metrics |
+---
 
-Event search supports pagination plus `q`, `source_ip`, `destination_ip`, `username`, `hostname`, `event_type`, `severity`, `process`, `from`, and `to` query parameters. See [docs/api.md](docs/api.md) for request examples.
+# `10` // API REFERENCE
 
-## ML and detections
+All API routes use JSON error objects where applicable:
 
-`python scripts/train_model.py` trains a real scikit-learn `IsolationForest` using engineered, validated numeric features. Without a dataset it trains on deterministic synthetic baseline events; `--dataset path.csv` accepts an analyst-provided CSV containing at least `event_type` plus supported event fields. It saves a versioned joblib artifact and metadata under `app/ml/models/artifacts/` and records model metadata in the relational store. Artifacts are ignored by Git; train separately in each deployment environment and protect them as operational data.
+```json
+{
+  "success": false,
+  "error": {
+    "code": "ERROR_CODE",
+    "message": "Error description"
+  }
+}
+```
 
-The ML pipeline's synthetic holdout probe is a smoke test, not an efficacy or accuracy claim. No supervised classifier is trained without labeled data. Missing/incompatible model artifacts are reported as unavailable; deterministic detections continue. The feature schema and anomaly threshold are documented in [docs/ml.md](docs/ml.md).
+Except for login and health, APIs require:
 
-## Tests and quality
+```http
+Authorization: Bearer <token>
+```
+
+Analysts and Security Managers have write access to operational workflows. Only Admin can create users.
+
+## Authentication Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/auth/login` | Authenticate and receive bearer token |
+| POST | `/api/auth/logout` | Record sign-out |
+| GET | `/api/auth/me` | Current user and role |
+
+## Event Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET, POST | `/api/events` | Search or ingest events |
+| GET | `/api/events/<id>` | Retrieve normalized event |
+| POST | `/api/events/upload` | Upload JSON, JSONL, CSV, LOG or TXT |
+
+## Alert Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET, PATCH | `/api/alerts` | Search and update alerts |
+| GET, PATCH | `/api/alerts/<id>` | Inspect, assign, annotate and update status |
+| POST | `/api/alerts/<id>/incidents` | Create linked incident |
+
+## Incident Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET, POST | `/api/incidents` | Search or create incidents |
+| GET, PATCH | `/api/incidents/<id>` | Inspect and update incident |
+
+## Dashboard & Intelligence
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/dashboard/summary` | SOC counts, sources and trends |
+| GET | `/api/threat-intel/<indicator>` | Cached/provider enrichment |
+
+## Reporting & Administration
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/reports?type=alerts&format=json` | Export reports |
+| GET | `/api/users` | List users |
+| POST | `/api/users` | Create user |
+| GET | `/api/audit-logs` | Read audit records |
+| GET | `/api/health` | Application and dependency health |
+| GET | `/api/pipeline/status` | Kafka and worker status |
+
+Reports support JSON, CSV, and PDF formats.
+
+See [API Documentation](docs/api.md) for request examples.
+
+---
+
+# `11` // MACHINE LEARNING & DETECTION ENGINE
+
+CyberSentinel combines deterministic detection rules with an optional Machine Learning anomaly signal.
+
+## Deterministic Detection
+
+The detection engine includes:
+
+- Brute-force detection.
+- Post-failure-success correlation.
+- Network port fan-out.
+- Configured process indicators.
+- Static phishing-link indicators.
+- Cached malicious file-hash detections.
+
+## Isolation Forest
+
+The optional ML pipeline uses:
+
+```text
+scikit-learn IsolationForest
+```
+
+Model training:
+
+```powershell
+python scripts/train_model.py
+```
+
+The training process:
+
+1. Engineers validated numeric features.
+2. Trains an Isolation Forest model.
+3. Uses deterministic synthetic baseline events when no dataset is supplied.
+4. Accepts analyst-provided CSV datasets using `--dataset path.csv`.
+5. Saves a versioned joblib artifact and metadata.
+6. Records model metadata in the relational store.
+
+### Model Artifacts
+
+```text
+app/
+└── ml/
+    └── models/
+        └── artifacts/
+            ├── metadata.json
+            └── model artifact
+```
+
+Artifacts are ignored by Git. Train separately in each deployment environment and protect them as operational data.
+
+### ML Limitations
+
+- Synthetic holdout probes are smoke tests, not accuracy claims.
+- No supervised classifier is trained without labeled data.
+- Missing or incompatible model artifacts are reported as unavailable.
+- Deterministic detections continue when the optional model is unavailable.
+
+Documentation:
+
+- [ML Documentation](docs/ml.md)
+
+> An anomaly score is not proof of an attack. Validate every finding against trusted telemetry.
+
+---
+
+# `12` // RISK SCORING & INVESTIGATION
+
+The application provides a transparent 0–100 risk breakdown.
+
+Risk analysis supports:
+
+- Detection evidence.
+- Event context.
+- Time-window correlation.
+- Alert lifecycle.
+- Incident tracking.
+- Analyst investigation notes.
+- Evidence association.
+- ATT&CK mappings where context supports them.
+
+The system is designed to support analyst decisions, not automatically determine that an event is malicious.
+
+---
+
+# `13` // SECURITY ENGINEERING
+
+Security capabilities documented in CyberSentinel include:
+
+| Security Area | Implementation |
+|---|---|
+| Authentication | JWT authentication |
+| Authorization | Role-based permissions |
+| Password Security | Password hashing |
+| Token Management | Expiring JWTs |
+| Login Protection | Login throttling |
+| Audit Integrity | Append-only hash-chained audit records |
+| Event Validation | Validated ingestion formats |
+| Network Ingestion | Optional UDP syslog |
+| Indicator Enrichment | Optional VirusTotal |
+| Service Monitoring | Health and pipeline monitoring |
+| Access Control | Authenticated API and Socket.IO |
+
+### Important Security Practices
+
+- Use different high-entropy application and JWT secrets.
+- Protect database credentials.
+- Keep API keys out of source control.
+- Restrict network exposure.
+- Monitor worker health and queue lag.
+- Back up databases and persistent volumes.
+- Validate telemetry before operational use.
+
+### Audit Chain Limitation
+
+The current audit chain detects changes to ordered audit rows but is not externally anchored or immutable storage. A privileged database administrator could rewrite the entire chain.
+
+### Production Deployment Requirements
+
+The documented Docker Compose ELK environment is intended for lightweight lab use.
+
+A production deployment requires additional configuration, including:
+
+- TLS.
+- Authenticated ELK access.
+- Secret management.
+- Network policies.
+- Database and volume backups.
+- Appropriate resource sizing.
+- Shared Socket.IO message queue for multi-worker deployments.
+- Token revocation strategy.
+
+---
+
+# `14` // TESTING & CODE QUALITY
+
+Run the test suite:
 
 ```powershell
 pytest
+```
+
+Run Ruff:
+
+```powershell
 ruff check app scripts tests
+```
+
+Compile Python modules:
+
+```powershell
 python -m compileall -q app scripts tests run.py
 ```
 
-Test suite covers authentication and RBAC, normalization and ingestion, detections, risk scoring, model fallback/features, incidents, threat indicator validation, reports, and audit-chain integrity. Elasticsearch and provider network calls are optional and are not mocked as successful in production paths.
+### Test Coverage Areas
 
-## Limitations and operational notes
+The test suite covers:
 
-- The app has no default user, database migration, threat feed, or trained model artifact. Create the admin, apply migrations, and train the model explicitly.
-- Rule thresholds and process indicators are demonstrative starting points. Tune them against authorized environment baselines and validate false-positive/false-negative behavior before operational use.
-- Geolocation/impossible-travel analytics, generic URL/hash scanning, asset inventory UI, alert retention, and automated response are not implemented. No response action is run against endpoints or accounts.
-- The sample dashboard computes common counts and 24-hour event trends from SQL; large enterprise telemetry volumes should use background aggregation and Elasticsearch-backed analytics.
-- HTTP/UDP syslog and external enrichment are optional. Enrichment depends on provider connectivity and policy approval; absence of a result is not evidence of a clean indicator.
-- Socket.IO updates use short-lived JWTs and are designed for a single application process; multi-worker production deployments need a shared Socket.IO message queue and token revocation strategy.
-- The current audit chain detects changes to ordered audit rows but is not externally anchored, immutable storage; a privileged database administrator can rewrite the entire chain.
-- PostgreSQL and Elasticsearch downtime is reflected in health/status; relational DB is required for core API storage. In Kafka-enabled mode, broker and consumer-worker availability are also required for ready event ingestion. ML and threat intelligence remain optional.
+- Authentication and RBAC.
+- Event normalization.
+- Event ingestion.
+- Detection rules.
+- Risk scoring.
+- ML features and fallback.
+- Incident management.
+- Threat indicator validation.
+- Report generation.
+- Audit-chain integrity.
 
-## Troubleshooting
+Elasticsearch and provider network calls are optional and are not mocked as successful in production paths.
 
-- **`SECRET_KEY and JWT_SECRET_KEY must be configured in production`**: set different random values in `.env` and restart.
-- **Login returns invalid credentials**: create an administrator with the documented environment-based seed script; no demo account exists.
-- **ML unavailable**: run `python scripts/train_model.py`, check that `metadata.json` and the `.joblib` model exist, and verify feature version `1`.
-- **Elasticsearch unavailable**: the app keeps events in SQL and reports ELK as unavailable. Check `docker compose logs elasticsearch`, available RAM, and the `ELASTICSEARCH_URL`.
-- **Database health is unavailable**: verify `DATABASE_URL`, PostgreSQL credentials, service health, and migrations. SQLite local mode requires write permission for `instance\`.
-- **Compose cannot start Elasticsearch**: allocate sufficient Docker Desktop memory, wait for its health check, and avoid using this single-node development stack for a production workload.
+---
+
+# `15` // LIMITATIONS & OPERATIONAL NOTES
+
+CyberSentinel has the following documented limitations:
+
+1. No default user, database migration, threat feed, or trained model artifact is included.
+2. Rule thresholds and process indicators are demonstrative starting points.
+3. Rule thresholds should be tuned against authorized environment baselines.
+4. Geolocation and impossible-travel analytics are not implemented.
+5. Generic URL/hash scanning is not implemented.
+6. Asset inventory UI is not implemented.
+7. Alert retention is not implemented.
+8. Automated response is not implemented.
+9. No response action is run against endpoints or accounts.
+10. Large enterprise telemetry volumes require background aggregation and Elasticsearch-backed analytics.
+11. External threat enrichment depends on provider connectivity and policy approval.
+12. Socket.IO updates are designed for a single application process unless additional shared infrastructure is configured.
+13. PostgreSQL and Elasticsearch downtime are reflected in health/status.
+14. Kafka and worker availability are required for ready event ingestion in Kafka-enabled mode.
+
+An unavailable enrichment result is not evidence that an indicator is clean.
+
+---
+
+# `16` // TROUBLESHOOTING
+
+| Problem | Recommended Action |
+|---|---|
+| Missing `SECRET_KEY` or `JWT_SECRET_KEY` | Configure different random values in `.env` |
+| Login returns invalid credentials | Create an administrator using the seed script |
+| ML unavailable | Run `python scripts/train_model.py` |
+| Elasticsearch unavailable | Check Docker logs, RAM and Elasticsearch URL |
+| Database health unavailable | Verify `DATABASE_URL`, credentials and migrations |
+| SQLite write failure | Check write permissions for `instance\` |
+| Elasticsearch container fails | Allocate sufficient Docker Desktop memory |
+| Kafka pipeline not processing | Check broker, worker health and consumer lag |
+
+Useful commands:
+
+```powershell
+docker compose ps
+docker compose logs -f app
+docker compose logs -f worker
+docker compose logs -f elasticsearch
+docker compose logs -f kafka
+```
+
+---
+
+# `17` // PROJECT DOCUMENTATION
+
+| Documentation | Description |
+|---|---|
+| [Architecture](docs/architecture.md) | System components and architecture |
+| [SOC Workflow](docs/soc-workflow.md) | SOC investigation lifecycle |
+| [API Documentation](docs/api.md) | API endpoints and request examples |
+| [ML Documentation](docs/ml.md) | ML feature schema and anomaly detection |
+| [Real-Time Pipeline](docs/real-time-pipeline.md) | Kafka event processing |
+
+---
+
+# `18` // PROJECT SCOPE & RESPONSIBLE USE
+
+CyberSentinel AI SOC is a defensive security monitoring and analyst-support application.
+
+It is intended for authorized event collection, security analysis, alert investigation, and incident tracking.
+
+It does not claim to be:
+
+- A complete enterprise SIEM replacement.
+- A penetration-testing framework.
+- An exploitation platform.
+- A malware execution environment.
+- An automated incident-response system.
+- A guarantee of threat detection accuracy.
+
+All monitoring must be performed in environments where authorization has been granted.
+
+---
+
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:020617,50:0F172A,100:003B49&height=3&section=footer" width="100%"/>
+
+<br/>
+
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=18&duration=2500&pause=1000&color=00F7FF&center=true&vCenter=true&width=750&lines=DEFEND.+DETECT.+INVESTIGATE.;SECURITY+IS+A+CONTINUOUS+PROCESS.;CYBERSENTINEL+AI+SOC" alt="CyberSentinel closing animation"/>
+
+### `END OF TRANSMISSION // CYBERSENTINEL AI SOC`
+
+**DEFENSIVE SECURITY • INTELLIGENCE • INVESTIGATION**
+
+<sub>Built with Python · Flask · Machine Learning · Kafka · Elasticsearch</sub>
+
+<br/>
+
+<img src="https://img.shields.io/badge/PROJECT-CYBERSENTINEL%20AI%20SOC-00F7FF?style=for-the-badge&labelColor=020617"/>
+
+</div>
