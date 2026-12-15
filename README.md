@@ -1,7 +1,16 @@
 <!-- cinematic-vfx-2026:begin -->
-<p align="center">
-  <img src="./readme-vfx/cinematic-2026.svg" width="100%" alt="CYBERSENTINEL AI SOC — MONITOR / DETECT / INVESTIGATE" />
-</p>
+<p align="center"><img src="./readme-vfx/cinematic-2026.svg" width="100%" alt="Project-specific animated artwork" /></p>
+
+## The defensive operations desk
+
+| Monitor | Analyze | Investigate |
+| :--- | :--- | :--- |
+| Event intake and monitoring | Security analytics | Defensive investigation workflows |
+
+> The SOC panel above is illustrative. It does not display real alerts, monitored systems or production telemetry.
+
+Read the existing architecture, setup and security documentation before running the project.
+
 <!-- cinematic-vfx-2026:end -->
 
 
